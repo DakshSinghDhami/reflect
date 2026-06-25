@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REFLECT — Daily Journal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="app-header">
+      <h1 class="app-title">REFLECT</h1>
+      <p class="app-subtitle">Daily Journal</p>
+    </header>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat" id="stat-streak">
+        <span class="stat-label">Streak</span>
+        <span class="stat-value" id="streak-count">0 days</span>
+      </div>
+      <div class="stat" id="stat-sentiment">
+        <span class="stat-label">Sentiment</span>
+        <span class="stat-value" id="sentiment-value">—</span>
+        <div class="sentiment-bar">
+          <div class="sentiment-fill" id="sentiment-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="stat" id="stat-total">
+        <span class="stat-label">Entries</span>
+        <span class="stat-value" id="total-entries">0</span>
+      </div>
+      <div class="stat" id="stat-fps">
+        <span class="stat-label">FPS</span>
+        <span class="stat-value" id="fps-count">—</span>
+      </div>
+      <div class="stat quality-badge" id="quality-badge">
+        <span class="stat-label">Quality</span>
+        <span class="stat-value" id="quality-mode">High</span>
+      </div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+
+      <!-- LEFT: Journal Input -->
+      <section class="panel journal-panel">
+        <div class="panel-header">
+          <h2>Journal Entry</h2>
+          <div class="journal-meta">
+            <input type="date" id="entry-date" class="date-input" />
+            <button class="btn btn-save" id="btn-save">Save Entry</button>
+            <button class="btn btn-delete" id="btn-delete" title="Delete this entry">🗑</button>
+          </div>
+        </div>
+        <textarea id="entry-text" class="journal-textarea" placeholder="What's on your mind today?" spellcheck="true"></textarea>
+        <div class="word-count" id="word-count">0 words</div>
+      </section>
+
+      <!-- RIGHT: Word Cloud -->
+      <section class="panel cloud-panel">
+        <div class="panel-header">
+          <h2>Word Cloud</h2>
+          <button class="btn btn-small" id="btn-refresh-cloud">⟳ Refresh</button>
+        </div>
+        <div class="cloud-container">
+          <canvas id="wordcloud-canvas"></canvas>
+          <div class="cloud-hint" id="cloud-hint">Click a word to find entries</div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Calendar Heatmap -->
+    <section class="panel calendar-panel">
+      <div class="panel-header">
+        <h2>Calendar</h2>
+        <div class="calendar-nav">
+          <button class="btn btn-small" id="cal-prev">◀</button>
+          <span id="cal-label" class="cal-label">Month</span>
+          <button class="btn btn-small" id="cal-next">▶</button>
+        </div>
+      </div>
+      <div id="calendar-grid" class="calendar-grid"></div>
+    </section>
+
+    <!-- Entry List -->
+    <section class="panel entries-panel">
+      <div class="panel-header">
+        <h2>Recent Entries</h2>
+      </div>
+      <div id="entry-list" class="entry-list"></div>
+    </section>
+
+    <!-- Word Context Modal -->
+    <div id="word-modal" class="modal-overlay hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modal-word-title">Word</h3>
+          <button class="btn btn-small" id="modal-close">✕</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
